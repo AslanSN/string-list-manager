@@ -15,6 +15,13 @@ contract, same test suite for both.
 
 ![App screenshot](docs/design/design-reference.png)
 
+## Live demos
+
+- **Vanilla TS**: <https://string-list-vanilla.vercel.app>
+- **React**: <https://string-list-react.vercel.app>
+
+Both are deployed from `master` on every push (Vercel, one project per app).
+
 ## Reviewing this in ~30 minutes
 
 Suggested order — everything else is supporting material:

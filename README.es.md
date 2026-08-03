@@ -15,6 +15,13 @@ Mismo diseño, mismo contrato de accesibilidad, misma suite de tests para ambas.
 
 ![Captura de la aplicación](docs/design/design-reference.png)
 
+## Demos en vivo
+
+- **Vanilla TS**: <https://string-list-vanilla.vercel.app>
+- **React**: <https://string-list-react.vercel.app>
+
+Ambas se despliegan desde `master` en cada push (Vercel, un proyecto por app).
+
 ## Cómo revisar esto en ~30 minutos
 
 Orden sugerido — todo lo demás es material de apoyo:
