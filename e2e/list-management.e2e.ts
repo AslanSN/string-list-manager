@@ -121,6 +121,19 @@ test('a button that disables itself hands focus back to Add', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Add' })).toBeFocused();
 });
 
+test('the add dialog straddles the top edge of the card, as in the design', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1400 });
+  await page.getByRole('button', { name: 'Add' }).click();
+
+  const dialog = await page.getByRole('dialog', { name: 'Add item to list' }).boundingBox();
+  const card = await page.getByRole('main').boundingBox();
+  if (!dialog || !card) {
+    throw new Error('dialog or card not rendered');
+  }
+  expect(dialog.y).toBeLessThan(card.y);
+  expect(dialog.y + dialog.height).toBeGreaterThan(card.y);
+});
+
 test('very long entries wrap without breaking the layout', async ({ page }) => {
   await addItem(page, 'x'.repeat(400));
   await expect(options(page)).toHaveCount(1);

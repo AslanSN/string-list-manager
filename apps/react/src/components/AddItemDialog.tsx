@@ -1,9 +1,11 @@
 import { parseItemText } from '@string-list/domain';
-import type { FormEvent } from 'react';
+import type { FormEvent, RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 interface AddItemDialogProps {
   open: boolean;
+  /** The main card the dialog is visually anchored to (see the design). */
+  cardRef: RefObject<HTMLElement | null>;
   onAdd: (text: string) => void;
   onClose: () => void;
 }
@@ -14,7 +16,7 @@ interface AddItemDialogProps {
  * reuses the domain rule (parseItemText), so the UI can never disagree with
  * the reducer about what a valid entry is.
  */
-export function AddItemDialog({ open, onAdd, onClose }: AddItemDialogProps) {
+export function AddItemDialog({ open, cardRef, onAdd, onClose }: AddItemDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState('');
@@ -25,15 +27,34 @@ export function AddItemDialog({ open, onAdd, onClose }: AddItemDialogProps) {
     if (!dialog) {
       return;
     }
-    if (open && !dialog.open) {
-      dialog.showModal();
-      // showModal only honours the autofocus *attribute*, which React's
-      // autoFocus prop does not render — focus explicitly instead.
-      inputRef.current?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
+    if (!open) {
+      if (dialog.open) {
+        dialog.close();
+      }
+      return;
     }
-  }, [open]);
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    // showModal only honours the autofocus *attribute*, which React's
+    // autoFocus prop does not render — focus explicitly instead.
+    inputRef.current?.focus();
+
+    // The design anchors the dialog to the CARD, not the viewport: its
+    // centre sits on the card's top edge. The top layer cannot reference
+    // another element's box from CSS cross-browser yet, so measure it.
+    const anchorOverCard = () => {
+      const cardTop = cardRef.current?.getBoundingClientRect().top;
+      if (cardTop !== undefined) {
+        dialog.style.marginTop = `${String(Math.max(16, cardTop - dialog.offsetHeight / 2))}px`;
+      }
+    };
+    anchorOverCard();
+    window.addEventListener('resize', anchorOverCard);
+    return () => {
+      window.removeEventListener('resize', anchorOverCard);
+    };
+  }, [open, cardRef]);
 
   // Fired by every way of closing, including Escape: reset and sync state.
   const handleClose = () => {

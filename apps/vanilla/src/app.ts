@@ -46,6 +46,7 @@ export function initApp(doc: Document): void {
       input: query(doc, '#item-text'),
       error: query(doc, '#item-text-error'),
       cancelButton: query(doc, '#cancel-button'),
+      card: query(doc, '.card'),
     },
     {
       onAdd: (text) => {

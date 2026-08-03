@@ -19,6 +19,7 @@ export function App() {
   const [announcement, setAnnouncement] = useState('');
   const [isAddOpen, setIsAddOpen] = useState(false);
   const addButtonRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
   // A state change can strand focus: the focused option was removed and the
   // list is now empty, or a button disabled itself while focused (Chromium
@@ -60,7 +61,7 @@ export function App() {
 
   return (
     <>
-      <main className="card">
+      <main ref={cardRef} className="card">
         <header className="card__header">
           <h1 className="card__title">This is a technical proof</h1>
           <p className="card__description">
@@ -100,6 +101,7 @@ export function App() {
 
       <AddItemDialog
         open={isAddOpen}
+        cardRef={cardRef}
         onClose={() => setIsAddOpen(false)}
         onAdd={(text) => {
           dispatch({ type: 'add', id: crypto.randomUUID(), text });

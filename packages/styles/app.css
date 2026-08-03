@@ -204,6 +204,8 @@ body {
   box-shadow: var(--shadow-card);
   width: min(90vw, 34rem);
   padding: 2rem;
+  /* Static fallback; each app re-anchors the dialog over the card's top
+     edge at open time (the design ties it to the card, not the viewport). */
   margin: 10vh auto auto;
 }
 
