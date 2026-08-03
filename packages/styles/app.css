@@ -146,10 +146,9 @@ body {
     transform var(--transition-quick);
 }
 
-.btn:hover:not(:disabled) {
-  transform: scale(1.05);
-}
-
+/* Hover communicates through color only (see the --primary/--outline rules
+   below); geometry stays put. The slight shrink is press feedback on
+   :active — a different message (confirmation), and momentary by nature. */
 .btn:active:not(:disabled) {
   transform: scale(0.98);
 }
