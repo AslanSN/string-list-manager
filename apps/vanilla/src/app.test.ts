@@ -1,6 +1,5 @@
 import userEvent from '@testing-library/user-event';
 
-// eslint-disable-next-line no-restricted-imports -- shared behaviour spec, not a package
 import { describeUiBehavior } from '../../../tests/ui-behavior';
 // The integration tests exercise the real page: the same index.html served
 // to the browser is mounted into jsdom and wired up with initApp.
