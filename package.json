@@ -2,6 +2,8 @@
   "name": "string-list-manager",
   "version": "1.0.0",
   "private": true,
+  "author": "Aslan Staub Negro <aslan.staub@pm.me>",
+  "license": "MIT",
   "type": "module",
   "description": "App to manage a list of text strings — one framework-agnostic domain core, two UIs (Vanilla TS and React)",
   "engines": {
