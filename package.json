@@ -1,0 +1,47 @@
+{
+  "name": "string-list-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App to manage a list of text strings — one framework-agnostic domain core, two UIs (Vanilla TS and React)",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:vanilla": "npm run dev --workspace apps/vanilla",
+    "dev:react": "npm run dev --workspace apps/react",
+    "build": "npm run build --workspaces --if-present",
+    "preview:vanilla": "npm run preview --workspace apps/vanilla",
+    "preview:react": "npm run preview --workspace apps/react",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p packages/domain && tsc -p apps/vanilla && tsc -p apps/react",
+    "validate": "npm run format:check && npm run lint && npm run typecheck",
+    "verify": "npm run validate && npm run test:coverage && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.62.1",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.9.0",
+    "jsdom": "^30.0.1",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^4.1.10"
+  }
+}

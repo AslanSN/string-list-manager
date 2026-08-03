@@ -1,0 +1,10 @@
+{
+  "name": "@string-list/styles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared design tokens and component styles. Both UIs render the same design, so the stylesheet is the single source of truth.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./app.css": "./app.css"
+  }
+}

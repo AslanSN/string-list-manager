@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // No "DOM" on purpose: the domain must compile without browser globals.
+    // This makes the domain/UI boundary a compiler-enforced invariant.
+    "lib": ["ES2022"]
+  },
+  "include": ["src"]
+}
