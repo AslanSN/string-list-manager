@@ -11,7 +11,13 @@ interface ToolbarProps {
  * delete without a selection" is visible in the UI, not just guarded in the
  * domain.
  */
-export function Toolbar({ canUndo, canDelete, onUndo, onDeleteSelection, onOpenAdd }: ToolbarProps) {
+export function Toolbar({
+  canUndo,
+  canDelete,
+  onUndo,
+  onDeleteSelection,
+  onOpenAdd,
+}: ToolbarProps) {
   return (
     <footer className="toolbar">
       <div className="toolbar__group">

@@ -19,9 +19,15 @@ export interface ToolbarCallbacks {
  * domain.
  */
 export function createToolbar(elements: ToolbarElements, callbacks: ToolbarCallbacks) {
-  elements.undoButton.addEventListener('click', callbacks.onUndo);
-  elements.deleteButton.addEventListener('click', callbacks.onDeleteSelection);
-  elements.addButton.addEventListener('click', callbacks.onOpenAdd);
+  elements.undoButton.addEventListener('click', () => {
+    callbacks.onUndo();
+  });
+  elements.deleteButton.addEventListener('click', () => {
+    callbacks.onDeleteSelection();
+  });
+  elements.addButton.addEventListener('click', () => {
+    callbacks.onOpenAdd();
+  });
 
   function render(state: AppState): void {
     elements.deleteButton.disabled = !hasSelection(state.list);

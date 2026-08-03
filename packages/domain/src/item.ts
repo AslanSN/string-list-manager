@@ -6,8 +6,7 @@ export interface Item {
 }
 
 export type ParsedItemText =
-  | { readonly ok: true; readonly text: string }
-  | { readonly ok: false; readonly error: 'empty' };
+  { readonly ok: true; readonly text: string } | { readonly ok: false; readonly error: 'empty' };
 
 /**
  * Single source of truth for the "no empty entries" rule. Surrounding

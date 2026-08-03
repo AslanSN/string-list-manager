@@ -24,7 +24,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p packages/domain && tsc -p apps/vanilla && tsc -p apps/react",
+    "typecheck": "tsc -p packages/domain && tsc -p apps/vanilla && tsc -p apps/react && tsc -p tsconfig.json",
     "validate": "npm run format:check && npm run lint && npm run typecheck",
     "verify": "npm run validate && npm run test:coverage && npm run build && npm run test:e2e"
   },
@@ -36,6 +36,7 @@
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.1.2",
     "@vitejs/plugin-react": "^6.0.5",
     "@vitest/coverage-v8": "^4.1.10",
     "eslint": "^10.8.0",

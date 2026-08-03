@@ -7,7 +7,6 @@ const ZERO_WIDTH_SPACE = '\u200B';
  */
 export function createAnnouncer(region: HTMLElement) {
   return function announce(message: string): void {
-    region.textContent =
-      region.textContent === message ? message + ZERO_WIDTH_SPACE : message;
+    region.textContent = region.textContent === message ? message + ZERO_WIDTH_SPACE : message;
   };
 }

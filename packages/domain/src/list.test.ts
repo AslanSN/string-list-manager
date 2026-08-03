@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Item, ListState } from './list';
-import { addItem, emptyList, hasSelection, removeItem, removeSelected, toggleSelection } from './list';
+import {
+  addItem,
+  emptyList,
+  hasSelection,
+  removeItem,
+  removeSelected,
+  toggleSelection,
+} from './list';
 
 const item = (id: string, text: string): Item => ({ id, text });
 

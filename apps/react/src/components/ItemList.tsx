@@ -15,7 +15,13 @@ interface ItemListProps {
  * arrows move focus, Space/Enter toggle selection, Delete removes the
  * current selection and double click removes a single item.
  */
-export function ItemList({ items, selectedIds, onToggle, onRemove, onDeleteSelection }: ItemListProps) {
+export function ItemList({
+  items,
+  selectedIds,
+  onToggle,
+  onRemove,
+  onDeleteSelection,
+}: ItemListProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const optionRefs = useRef(new Map<ItemId, HTMLLIElement>());
   const refocusAfterChange = useRef(false);

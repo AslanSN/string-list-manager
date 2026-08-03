@@ -152,10 +152,7 @@ describe('vanilla app', () => {
     expect(getByRole(listbox(), 'option', { name: 'b' })).toHaveFocus();
 
     await user.keyboard(' ');
-    expect(getByRole(listbox(), 'option', { name: 'b' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    expect(getByRole(listbox(), 'option', { name: 'b' })).toHaveAttribute('aria-selected', 'true');
 
     await user.keyboard('{Delete}');
     const options = within(listbox()).getAllByRole('option');

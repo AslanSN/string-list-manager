@@ -118,7 +118,7 @@ export function createListView(
     const node = listEl.ownerDocument.createElement('li');
     node.className = 'list__option';
     node.setAttribute('role', 'option');
-    node.dataset['id'] = id;
+    node.dataset.id = id;
     node.textContent = text;
     return node;
   }
@@ -137,7 +137,7 @@ export function createListView(
   }
 
   function idOf(option: HTMLLIElement): ItemId {
-    const id = option.dataset['id'];
+    const id = option.dataset.id;
     if (id === undefined) {
       throw new Error('List option rendered without an id');
     }
