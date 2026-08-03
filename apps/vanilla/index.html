@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage a list of text strings: add, select, delete and undo." />
+    <title>String list — Vanilla TS</title>
+  </head>
+  <body>
+    <main class="card">
+      <header class="card__header">
+        <h1 class="card__title">This is a technical proof</h1>
+        <p class="card__description">
+          Add entries to the list, select one or several items to delete them, remove a single
+          item with a double click, and undo your last change.
+        </p>
+      </header>
+
+      <div class="list-box">
+        <ul class="list" id="item-list" role="listbox" aria-multiselectable="true" aria-label="Items" hidden></ul>
+        <p class="list__empty" id="list-empty">No items yet. Use “Add” to create the first one.</p>
+      </div>
+
+      <footer class="toolbar">
+        <div class="toolbar__group">
+          <button type="button" id="undo-button" class="btn btn--outline btn--icon" aria-label="Undo last change" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+          </button>
+          <button type="button" id="delete-button" class="btn btn--outline" disabled>Delete</button>
+        </div>
+        <button type="button" id="add-button" class="btn btn--primary">Add</button>
+      </footer>
+    </main>
+
+    <div class="visually-hidden" id="announcer" role="status"></div>
+
+    <dialog class="dialog" id="add-dialog" aria-labelledby="add-dialog-title">
+      <form id="add-form" novalidate>
+        <h2 class="dialog__title" id="add-dialog-title">Add item to list</h2>
+        <div class="field">
+          <label class="visually-hidden" for="item-text">Item text</label>
+          <input
+            class="field__input"
+            id="item-text"
+            name="text"
+            type="text"
+            autocomplete="off"
+            aria-describedby="item-text-error"
+            autofocus
+          />
+          <p class="field__error" id="item-text-error" hidden>The item cannot be empty.</p>
+        </div>
+        <div class="dialog__actions">
+          <button type="submit" class="btn btn--primary">Add</button>
+          <button type="button" id="cancel-button" class="btn btn--outline">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

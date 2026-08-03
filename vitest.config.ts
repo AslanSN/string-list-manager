@@ -17,6 +17,7 @@ export default defineConfig({
           name: 'vanilla',
           environment: 'jsdom',
           include: ['apps/vanilla/src/**/*.test.ts'],
+          setupFiles: ['./vitest.setup.ts'],
         },
       },
       {
@@ -25,7 +26,7 @@ export default defineConfig({
           name: 'react',
           environment: 'jsdom',
           include: ['apps/react/src/**/*.test.{ts,tsx}'],
-          setupFiles: ['./apps/react/vitest.setup.ts'],
+          setupFiles: ['./vitest.setup.ts'],
         },
       },
     ],
