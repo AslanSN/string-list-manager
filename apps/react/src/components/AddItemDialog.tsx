@@ -76,6 +76,7 @@ export function AddItemDialog({ open, onAdd, onClose }: AddItemDialogProps) {
             name="text"
             type="text"
             autoComplete="off"
+            placeholder="Type the text here..."
             value={text}
             onChange={(event) => {
               setText(event.target.value);

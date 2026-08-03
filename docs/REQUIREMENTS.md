@@ -2,8 +2,10 @@
 
 Source: original Logitravel front-end challenge statement (PDF, kept out of the
 repository because it contains a recruiter's personal email address). The design
-reference is an Adobe XD share; a capture is stored at
-[`docs/design/design-reference.png`](design/design-reference.png).
+reference is an Adobe XD share; captures of both artboards are stored at
+[`docs/design/design-reference.png`](design/design-reference.png) (main screen) and
+[`docs/design/design-reference-dialog.png`](design/design-reference-dialog.png)
+(add-item dialog).
 
 > Se requiere maquetar (html y estilos) y desarrollar (javascript) una
 > aplicación para gestionar una lista de cadenas de texto.
