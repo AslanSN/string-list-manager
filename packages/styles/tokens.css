@@ -15,6 +15,9 @@
   --color-text: #1f1f1f;
   --color-text-muted: #595959;
   --color-danger: #b3261e;
+  /* State layers for outline/ghost controls (hover / pressed). */
+  --color-primary-tint: rgb(50 75 255 / 0.08);
+  --color-primary-tint-strong: rgb(50 75 255 / 0.14);
   --gradient-page: linear-gradient(90deg, #a5c9fd 0%, #c2e9fb 100%);
 
   /* Shape */

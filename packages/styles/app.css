@@ -185,8 +185,16 @@ body {
   border: 1px solid var(--color-primary);
 }
 
-.btn--outline:hover:not(:disabled),
+/* A darker border alone is imperceptible on a line-only button: outline
+   buttons get a primary-tint state layer, the standard ghost-button hover. */
+.btn--outline:hover:not(:disabled) {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
 .btn--outline:active:not(:disabled) {
+  background: var(--color-primary-tint-strong);
   color: var(--color-primary-active);
   border-color: var(--color-primary-active);
 }
