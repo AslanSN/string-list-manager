@@ -55,11 +55,13 @@ export function initApp(doc: Document): void {
     },
   );
 
+  const addButton = query<HTMLButtonElement>(doc, '#add-button');
+
   const toolbar = createToolbar(
     {
       undoButton: query(doc, '#undo-button'),
       deleteButton: query(doc, '#delete-button'),
-      addButton: query(doc, '#add-button'),
+      addButton,
     },
     {
       onUndo: () => {
@@ -74,13 +76,32 @@ export function initApp(doc: Document): void {
     },
   );
 
-  store.subscribe(render);
+  store.subscribe(() => {
+    render();
+    recoverLostFocus();
+  });
   render();
 
   function render(): void {
     const state = store.getState();
     listView.render(state);
     toolbar.render(state);
+  }
+
+  // A state change can strand focus: the focused option was removed and the
+  // list is now empty, or a button disabled itself while focused (Chromium
+  // drops focus to <body>; Firefox leaves it on the disabled control).
+  // Recover to Add — the only always-enabled control. The list view refocuses
+  // a surviving neighbour first, so this is a fallback, never a focus thief.
+  function recoverLostFocus(): void {
+    const active = doc.activeElement;
+    const stranded =
+      active === null ||
+      active === doc.body ||
+      (active instanceof HTMLButtonElement && active.disabled);
+    if (stranded) {
+      addButton.focus();
+    }
   }
 }
 

@@ -45,15 +45,20 @@ export function createAddDialog(elements: AddDialogElements, callbacks: AddDialo
     dialog.showModal();
   }
 
+  // aria-describedby is toggled with the message: a permanent reference would
+  // make screen readers describe the field with the error before any mistake
+  // (hidden nodes still contribute to accessible descriptions).
   function showError(): void {
     error.hidden = false;
     input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', error.id);
     input.focus();
   }
 
   function clearError(): void {
     error.hidden = true;
     input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
   }
 
   return { open };

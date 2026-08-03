@@ -1,6 +1,6 @@
 import type { ItemId } from '@string-list/domain';
 import { canUndo, hasSelection, initialState, reducer } from '@string-list/domain';
-import { useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 
 import { AddItemDialog } from './components/AddItemDialog';
 import { ItemList } from './components/ItemList';
@@ -18,6 +18,28 @@ export function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [announcement, setAnnouncement] = useState('');
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+
+  // A state change can strand focus: the focused option was removed and the
+  // list is now empty, or a button disabled itself while focused (Chromium
+  // drops focus to <body>; Firefox leaves it on the disabled control).
+  // Recover to Add — the only always-enabled control. The list's own refocus
+  // effect runs first, so this is a fallback, never a focus thief.
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const active = document.activeElement;
+    const stranded =
+      active === null ||
+      active === document.body ||
+      (active instanceof HTMLButtonElement && active.disabled);
+    if (stranded) {
+      addButtonRef.current?.focus();
+    }
+  }, [state]);
 
   const announce = (message: string) => {
     // A zero-width suffix forces re-announcement of repeated messages.
@@ -60,6 +82,7 @@ export function App() {
         />
 
         <Toolbar
+          addButtonRef={addButtonRef}
           canUndo={canUndo(state)}
           canDelete={hasSelection(state.list)}
           onUndo={() => {

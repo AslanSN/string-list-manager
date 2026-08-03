@@ -1,4 +1,8 @@
+import type { Ref } from 'react';
+
 interface ToolbarProps {
+  /** Exposed to the app so lost focus can be recovered onto Add. */
+  addButtonRef: Ref<HTMLButtonElement>;
   canUndo: boolean;
   canDelete: boolean;
   onUndo: () => void;
@@ -12,6 +16,7 @@ interface ToolbarProps {
  * domain.
  */
 export function Toolbar({
+  addButtonRef,
   canUndo,
   canDelete,
   onUndo,
@@ -50,7 +55,7 @@ export function Toolbar({
           Delete
         </button>
       </div>
-      <button type="button" className="btn btn--primary" onClick={onOpenAdd}>
+      <button ref={addButtonRef} type="button" className="btn btn--primary" onClick={onOpenAdd}>
         Add
       </button>
     </footer>

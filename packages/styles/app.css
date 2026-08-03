@@ -76,12 +76,14 @@ body {
   gap: 0.25rem;
 }
 
+/* Selection state snaps on purpose: a background transition would flash
+   white-on-gray text while color changes instantly (a transient contrast
+   failure a screenshot happened to catch). */
 .list__option {
   padding: 0.375rem 0.75rem;
   border-radius: var(--radius-item);
   cursor: pointer;
   overflow-wrap: anywhere;
-  transition: background-color var(--transition-quick);
   user-select: none;
 }
 
@@ -94,8 +96,11 @@ body {
   color: var(--color-on-primary);
 }
 
-/* Selection is also marked with a check, not by color alone (WCAG 1.4.1). */
+/* Selection is also marked with a check, not by color alone (WCAG 1.4.1).
+   The plain declaration is the fallback for engines without alt-text
+   syntax; the second one silences the check for screen readers. */
 .list__option[aria-selected='true']::after {
+  content: '✓';
   content: '✓' / '';
   float: right;
   margin-left: 0.75rem;
