@@ -121,6 +121,11 @@ test('a button that disables itself hands focus back to Add', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Add' })).toBeFocused();
 });
 
+test('the card lays out identically in both apps: exactly 50rem wide', async ({ page }) => {
+  const card = await page.getByRole('main').boundingBox();
+  expect(card && Math.round(card.width)).toBe(800);
+});
+
 test('the add dialog straddles the top edge of the card, as in the design', async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 1400 });
   await page.getByRole('button', { name: 'Add' }).click();

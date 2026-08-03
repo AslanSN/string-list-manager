@@ -23,6 +23,14 @@ body {
   color: var(--color-text);
 }
 
+/* React mounts into a #root wrapper; without this it becomes the grid item
+   and shrinks to fit, making the card narrower than in the vanilla app.
+   display: contents removes it from layout so both DOM trees lay out the
+   card identically. (No a11y cost: a plain div has no role to suppress.) */
+#root {
+  display: contents;
+}
+
 /* --- Card ------------------------------------------------------------- */
 
 .card {
