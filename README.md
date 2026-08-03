@@ -5,8 +5,10 @@ framework-agnostic domain core: once in **Vanilla TypeScript** (direct DOM) and 
 **React** — as the original challenge suggests. Same design, same accessibility
 contract, same test suite for both.
 
-> From-scratch rewrite of a challenge I solved in 2022 (preserved under the tag
-> `legacy/2022-submission`). Statement and design reference:
+> From-scratch rewrite of
+> [the challenge I solved in 2022](https://github.com/AslanSN/Logitravel-Technical-Proof),
+> which stays intact in its own repository so both can be read side by side as a
+> before/after. Statement and design reference:
 > [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
 
 ![App screenshot](docs/design/design-reference.png)
