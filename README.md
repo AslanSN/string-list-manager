@@ -1,5 +1,7 @@
 # String list manager
 
+> 🇪🇸 [Versión en español](README.es.md)
+
 A small application to manage a list of text strings, built twice from one shared,
 framework-agnostic domain core: once in **Vanilla TypeScript** (direct DOM) and once in
 **React** — as the original challenge suggests. Same design, same accessibility
@@ -135,6 +137,15 @@ no `innerHTML` in production code — plus a test in both apps that injects
   click ([ADR-0003](docs/adr/0003-add-dialog-design-fidelity.md)).
 - jsdom lacks `<dialog>` methods, so integration tests carry a small documented shim;
   Playwright covers the real element.
+
+## Development process
+
+I first solved this challenge by hand in 2022. Rather than repeat myself, this
+rewrite shows how I deliver software today: an AI-augmented workflow (Claude Code)
+under my direction — I set the architecture, the quality gates and the acceptance
+criteria; every decision is documented in the ADRs and I can defend each one. The
+commit trailers reflect this transparently. The testing strategy mirrors the one I
+built and ran in production with my last team.
 
 ## Architecture Decision Records
 
