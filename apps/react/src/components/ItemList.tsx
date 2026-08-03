@@ -22,22 +22,31 @@ export function ItemList({
   onRemove,
   onDeleteSelection,
 }: ItemListProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // The roving-tabindex target is tracked by id, with the last known index as
+  // fallback: if the active item survives a deletion it keeps the tabstop; if
+  // it was the one deleted, the item at the same (clamped) position takes it.
+  const [active, setActive] = useState<{ id: ItemId | null; index: number }>({
+    id: null,
+    index: 0,
+  });
   const optionRefs = useRef(new Map<ItemId, HTMLLIElement>());
-  const refocusAfterChange = useRef(false);
+  const refocusAfterRemoval = useRef(false);
 
-  // When items were deleted from the keyboard, the focused node is gone:
-  // put focus back on the option at the same (clamped) position.
-  const clampedIndex = Math.min(activeIndex, Math.max(items.length - 1, 0));
+  const survivingIndex = items.findIndex((item) => item.id === active.id);
+  const activeIndex =
+    survivingIndex !== -1 ? survivingIndex : Math.min(active.index, Math.max(items.length - 1, 0));
+  const activeItem = items[activeIndex];
+
+  // After a removal initiated from inside the list (Delete key, double
+  // click), the focused node may be gone: put focus back on the active item.
   useEffect(() => {
-    if (refocusAfterChange.current) {
-      refocusAfterChange.current = false;
-      const active = items[clampedIndex];
-      if (active) {
-        optionRefs.current.get(active.id)?.focus();
+    if (refocusAfterRemoval.current) {
+      refocusAfterRemoval.current = false;
+      if (activeItem) {
+        optionRefs.current.get(activeItem.id)?.focus();
       }
     }
-  }, [items, clampedIndex]);
+  }, [items, activeItem]);
 
   if (items.length === 0) {
     return (
@@ -79,7 +88,11 @@ export function ItemList({
         break;
       case 'Delete':
         event.preventDefault();
-        refocusAfterChange.current = true;
+        // Arm the refocus only if something will actually be removed; an
+        // armed flag on a no-op would steal focus on the NEXT list change.
+        if (selectedIds.size > 0) {
+          refocusAfterRemoval.current = true;
+        }
         onDeleteSelection();
         break;
     }
@@ -101,14 +114,21 @@ export function ItemList({
             role="option"
             className="list__option"
             aria-selected={selectedIds.has(item.id)}
-            tabIndex={index === clampedIndex ? 0 : -1}
+            tabIndex={index === activeIndex ? 0 : -1}
             onClick={() => {
-              setActiveIndex(index);
+              setActive({ id: item.id, index });
               onToggle(item.id);
             }}
-            onDoubleClick={() => onRemove(item.id)}
-            onFocus={() => setActiveIndex(index)}
-            onKeyDown={(event) => handleKeyDown(event, index, item.id)}
+            onDoubleClick={() => {
+              refocusAfterRemoval.current = true;
+              onRemove(item.id);
+            }}
+            onFocus={() => {
+              setActive({ id: item.id, index });
+            }}
+            onKeyDown={(event) => {
+              handleKeyDown(event, index, item.id);
+            }}
           >
             {item.text}
           </li>
