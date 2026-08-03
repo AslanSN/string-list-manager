@@ -110,6 +110,17 @@ test('supports a keyboard-only session', async ({ page }) => {
   await expect(options(page).filter({ hasText: 'a' })).toBeFocused();
 });
 
+test('a button that disables itself hands focus back to Add', async ({ page }) => {
+  await addItem(page, 'a');
+  await addItem(page, 'b');
+  await options(page).filter({ hasText: 'a' }).click();
+
+  // Delete becomes disabled while focused; focus must not be dropped on <body>.
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await expect(options(page)).toHaveText(['b']);
+  await expect(page.getByRole('button', { name: 'Add' })).toBeFocused();
+});
+
 test('very long entries wrap without breaking the layout', async ({ page }) => {
   await addItem(page, 'x'.repeat(400));
   await expect(options(page)).toHaveCount(1);

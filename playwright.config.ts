@@ -18,12 +18,22 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'vanilla',
+      name: 'vanilla-chromium',
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173' },
     },
     {
-      name: 'react',
+      name: 'react-chromium',
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4174' },
+    },
+    // A second engine is cheap here and catches what Chromium can't:
+    // native <dialog> focus differences and CSS fallbacks.
+    {
+      name: 'vanilla-firefox',
+      use: { ...devices['Desktop Firefox'], baseURL: 'http://localhost:4173' },
+    },
+    {
+      name: 'react-firefox',
+      use: { ...devices['Desktop Firefox'], baseURL: 'http://localhost:4174' },
     },
   ],
   webServer: [

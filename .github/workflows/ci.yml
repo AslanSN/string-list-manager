@@ -29,8 +29,8 @@ jobs:
       - name: Build both apps
         run: npm run build
 
-      - name: Install Playwright (chromium)
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
 
       - name: E2E + accessibility gate
         run: npm run test:e2e
