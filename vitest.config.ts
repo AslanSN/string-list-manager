@@ -21,6 +21,14 @@ export default defineConfig({
         },
       },
       {
+        // Contract tests: conventions the whole repo must keep.
+        test: {
+          name: 'conventions',
+          environment: 'node',
+          include: ['tests/**/*.test.ts'],
+        },
+      },
+      {
         plugins: [react()],
         test: {
           name: 'react',
